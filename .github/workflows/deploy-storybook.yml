@@ -22,6 +22,13 @@ jobs:
             - name: Checkout
               uses: actions/checkout@v4
 
+            # Same Node as local development (.nvmrc), not whatever the runner image ships
+            - name: Set up Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+
             - name: Install dependencies
               run: npm ci
 
